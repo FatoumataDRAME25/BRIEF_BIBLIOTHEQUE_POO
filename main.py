@@ -1,14 +1,15 @@
-from librarymanager import LibraryManager
-
+from librarymanager import LibraryManager, connect_to_db
+connection = connect_to_db()
+cursor = connection.cursor()
 library = LibraryManager()
 
-library.add_book('Une si longue lettre', 'Mariama BA', 'Livre', '6798F')
-library.add_book('Vol de nuit', 'Antoine de Saint-Exupéry', 'Livre', '1234B')
-library.add_book("Sous l'orage", 'Seydou Bodjan', 'Livre', '456D')
-library.add_magazine('Teranga Economie', 'Cheikh Fall', 'Magazine')
+# library.add_book('Une si longue lettre', 'Mariama BA', 'Livre', '6798F')
+# library.add_book('Vol de nuit', 'Antoine de Saint-Exupéry', 'Livre', '1234B')
+# library.add_book("Sous l'orage", 'Seydou Bodjan', 'Livre', '456D')
+# library.add_magazine('Teranga Economie', 'Cheikh Fall', 'Magazine')
 
-library.register_members('Abdoulaye DIALLO')
-library.register_members('Cheikh Saliou TALLA')
+# library.register_members('Abdoulaye DIALLO', '778183858')
+# library.register_members('Cheikh Saliou TALLA', '771234567')
 
 
 def user_input(text):
@@ -60,7 +61,8 @@ while True:
             case '3':
                 print('\n------- INSCRIRE UN MEMBRE -------')
                 full_name = user_input('Nom complet : ')
-                library.register_members(full_name)
+                phone = user_input('Téléphone : ')
+                library.register_members(full_name, phone)
             
             case '4':
                 print('\n------- VALIDER UN PRÊT -------')
@@ -68,17 +70,17 @@ while True:
                 book_title = user_input('Titre du livre : ')
                 library.validate_loan(member_name, book_title)
             
-            case '5':
-                print('\n------- ENREGISTRER UN RETOUR -------')
-                member_name = user_input('Nom complet : ')
-                book_title = user_input('Titre du livre : ')
-                library.return_book(member_name, book_title)
+            # case '5':
+            #     print('\n------- ENREGISTRER UN RETOUR -------')
+            #     member_name = user_input('Nom complet : ')
+            #     book_title = user_input('Titre du livre : ')
+            #     library.return_book(member_name, book_title)
             
             case '6':
                 library.display_books()
             
-            case '7':
-                library.display_members()
+            # case '7':
+            #     library.display_members()
             
             case '0':
                 print('\nJajeuf !')

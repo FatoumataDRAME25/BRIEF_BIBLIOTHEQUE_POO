@@ -36,5 +36,5 @@ class Document(ABC):
         self.__available = True
 
     @abstractmethod
-    def __str__(self):
+    def __str__(self) -> str:
         pass

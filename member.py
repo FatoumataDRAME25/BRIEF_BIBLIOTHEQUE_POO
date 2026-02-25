@@ -1,6 +1,7 @@
 class Member:
-    def __init__(self, full_name):
+    def __init__(self, full_name, phone):
         self.full_name = full_name
+        self.phone = phone
         self.__borrowed_book = []
     
     @property
