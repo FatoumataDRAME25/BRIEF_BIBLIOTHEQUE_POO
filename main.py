@@ -1,3 +1,5 @@
+import mysql.connector
+
 from librarymanager import LibraryManager
 
 library = LibraryManager()
