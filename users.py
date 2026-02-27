@@ -6,11 +6,6 @@ connection = connect_to_db()
 cursor = connection.cursor(dictionary=True)
 
 class User:
-    # def __init__(self, full_name, email, password):
-    #     self.full_name = full_name
-    #     self.email = email
-    #     self.password = password
-    
     def hash_password(self, password):
         hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
         return hashed_password.decode()
@@ -44,11 +39,10 @@ class User:
 
         if user is None or not self.verify_password(password, user['password']):
             print('Email ou mot de passe incorrect')
+            return None
         
         print(f'Bienvenue {user['fullname']}')
+        return True
 
     def __str__(self):
         return f'{self.full_name} - {self.email}'
-
-member = User()
-member.login()

@@ -1,9 +1,5 @@
 import mysql.connector
 
-from book import Book
-from magazine import Magazine
-from member import Member
-
 
 def connect_to_db():
     return mysql.connector.connect(
@@ -86,19 +82,16 @@ class LibraryManager:
         if doc is None:
             raise ValueError(f'Livre introuvable !')
         
-        # if doc not in member.borrowed:
-        #     raise PermissionError(f"{member_name} n'a pas emprunté {title}.")
-          
-        # doc.return_document()
-        # member.remove_document(doc)
         cursor.execute(""" SELECT * FROM Emprunts WHERE member_id = %s AND document_id = %s """, (member['id'], doc['id']))
         loan = cursor.fetchone()
+        print(loan)
 
         cursor.execute(""" DELETE FROM Emprunts WHERE member_id = %s AND document_id = %s """, (loan['member_id'], loan['document_id']))
+        connection.commit()
 
-        cursor.execute(""" UPDATE Documents SET is_available = 1 WHERE document_id = %s """, (loan['document_id'],))
-
-        print(f'Retour enregistré : {doc.title} rendu par {member.full_name}.')
+        cursor.execute(""" UPDATE Documents SET is_available = 1 WHERE id = %s """, (loan['document_id'],))
+        connection.commit()
+        print(f'Retour enregistré : {doc['title']} rendu par {member['fullname']}.')
     
     def display_books(self):
         print('\n------- CATALOGUE -------')
